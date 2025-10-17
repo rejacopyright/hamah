@@ -1,11 +1,11 @@
 import { Stepper } from '@/components/layouts/Stepper'
-import { useStepper } from '@/hooks/useStepper'
+import { StepperProvider, useStepper } from '@/hooks/StepperContext'
 import { createFileRoute } from '@tanstack/react-router'
 import { memo, useRef } from 'react'
 
 export const Route = createFileRoute('/')({ component: App })
 
-function App() {
+function AppPage() {
   const scrollTargetRef = useRef<HTMLDivElement>(null)
 
   const {
@@ -65,5 +65,13 @@ function App() {
         </div>
       </div>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <StepperProvider>
+      <AppPage />
+    </StepperProvider>
   )
 }

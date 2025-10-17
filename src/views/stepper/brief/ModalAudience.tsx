@@ -11,6 +11,7 @@ import {
 import { CampaignBasics } from './CampaignBasics'
 import { type ReactNode } from 'react'
 import { BarChart, Book, Briefcase, Link, MapPin, Rocket, Target, User } from 'lucide-react'
+import { useStepper } from '@/hooks/StepperContext'
 
 interface Props {
   show: boolean
@@ -123,6 +124,7 @@ function RightSide() {
 }
 
 export function ModalAudience({ show, setShow }: Props) {
+  const { handleNext } = useStepper()
   return (
     <Dialog open={show} onOpenChange={setShow}>
       <DialogContent className='!max-w-[calc(100vw-50px)] h-[calc(100vh-50px)] p-6'>
@@ -144,6 +146,7 @@ export function ModalAudience({ show, setShow }: Props) {
               </DialogClose>
               <Button
                 onClick={() => {
+                  handleNext()
                   setShow(false)
                 }}>
                 Save Changes
