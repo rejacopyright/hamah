@@ -106,7 +106,7 @@ export function Stepper({
                               }}
                               type='button'
                               className={cn(
-                                'flex items-center justify-between w-full p-2 rounded-[7px]',
+                                'flex items-center justify-between w-full p-2 rounded-[7px] hover:bg-gray-50',
                                 isActiveSub && 'bg-gray-100'
                               )}>
                               <p className='text-start font-medium text-[10pt]'>{item.label}</p>
