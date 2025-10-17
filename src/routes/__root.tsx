@@ -18,14 +18,9 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         <Outlet />
       </LayoutProvider>
       <TanStackDevtools
-        config={{
-          position: 'bottom-right',
-        }}
+        config={{ position: 'bottom-left' }}
         plugins={[
-          {
-            name: 'Tanstack Router',
-            render: <TanStackRouterDevtoolsPanel />,
-          },
+          { name: 'Tanstack Router', render: <TanStackRouterDevtoolsPanel /> },
           TanStackQueryDevtools,
         ]}
       />
