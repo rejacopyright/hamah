@@ -2,7 +2,7 @@ import { Download, UploadCloud } from 'lucide-react'
 
 export function CampaignBasics() {
   return (
-    <div className='max-w-4xl mx-auto bg-white space-y-6'>
+    <div className='mx-auto bg-white space-y-6'>
       <div className='flex justify-between items-center'>
         <div className=''>
           <h2 className='text-xl font-semibold text-gray-800'>Campaign Basics</h2>
@@ -12,7 +12,7 @@ export function CampaignBasics() {
         </div>
         <button className='px-4 py-3 bg-gray-100 text-[11pt] text-gray-900 rounded-2xl min-w-30 flex items-center gap-2'>
           <Download size='18' />
-          <div className=''>Import Brief</div>
+          <div className='font-semibold'>Import Brief</div>
         </button>
       </div>
 
@@ -40,7 +40,6 @@ export function CampaignBasics() {
         regulations, and disclaimers on AI predictions.
       </div>
 
-      {/* File Upload */}
       <div>
         <div className='font-medium'>Available Assets & Resources</div>
         <div className='text-[9pt] text-gray-500 mb-3'>

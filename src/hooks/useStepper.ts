@@ -3,7 +3,7 @@ import type { StepData } from '@/components/layouts/Stepper'
 import { stepItems } from '@/lib/data/stepper/steps'
 
 export function useStepper() {
-  const [steps, setSteps] = useState<StepData[]>(stepItems)
+    const [steps, setSteps] = useState<StepData[]>(stepItems)
     const [activeStep, setActiveStep] = useState(0)
     const [activeSubIndex, setActiveSubIndex] = useState(0)
   
