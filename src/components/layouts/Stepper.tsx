@@ -62,7 +62,7 @@ export function Stepper({
               </div>
               {!isLast && (
                 <div
-                  className={cn('w-[2px] flex-1 mt-1', stepIsDone ? 'bg-gray-700' : 'bg-gray-300')}
+                  className={cn('w-[0px] flex-1 mt-1', stepIsDone ? 'bg-gray-700' : 'bg-gray-300')}
                 />
               )}
             </div>
@@ -77,36 +77,46 @@ export function Stepper({
               </button>
 
               {stepIsDone ? (
-                <Summary />
+                <div className='ms-[-32px] ps-[32px] border-l-2 border-black'>
+                  <Summary />
+                </div>
               ) : (
                 <>
                   {shouldExpand && step.description && (
-                    <p className='text-muted-foreground text-xs mt-2'>{step.description}</p>
+                    <div className='ms-[-32px] ps-[32px] border-l-2 border-black mb-2'>
+                      <p className='text-muted-foreground text-xs mt-2'>{step.description}</p>
+                    </div>
                   )}
 
                   {shouldExpand && step.items && (
-                    <div className='mt-2 space-y-0'>
+                    <div className='space-y-0'>
                       {step.items.map((item, idx) => {
                         const isActiveSub = isActive && idx === activeSubIndex
                         return (
-                          <button
+                          <div
                             key={item.label}
-                            onClick={() => {
-                              onStepChange(i)
-                              onSubStepChange(i, idx)
-                            }}
-                            type='button'
                             className={cn(
-                              'flex items-center justify-between w-full p-2 rounded-[7px]',
-                              isActiveSub && 'bg-gray-100'
+                              'ms-[-32px] ps-[32px] border-l-2 pt-4 mt-[-15px]',
+                              item.completed ? 'border-black' : 'border-gray-300'
                             )}>
-                            <p className='text-start font-medium text-[10pt]'>{item.label}</p>
-                            {item.completed ? (
-                              <CheckCircle2 className='bg-green-500 text-white w-5 h-5 rounded-full' />
-                            ) : (
-                              <Circle className='text-gray-400 w-4 h-4' />
-                            )}
-                          </button>
+                            <button
+                              onClick={() => {
+                                onStepChange(i)
+                                onSubStepChange(i, idx)
+                              }}
+                              type='button'
+                              className={cn(
+                                'flex items-center justify-between w-full p-2 rounded-[7px]',
+                                isActiveSub && 'bg-gray-100'
+                              )}>
+                              <p className='text-start font-medium text-[10pt]'>{item.label}</p>
+                              {item.completed ? (
+                                <CheckCircle2 className='bg-green-500 text-white w-5 h-5 rounded-full' />
+                              ) : (
+                                <Circle className='text-gray-400 w-4 h-4' />
+                              )}
+                            </button>
+                          </div>
                         )
                       })}
                     </div>
